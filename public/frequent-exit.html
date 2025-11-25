@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salida - Dispositivos Frecuentes</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>Registro de Salida - Dispositivos Frecuentes</h1>
+        <button onclick="goBack()" class="back-btn">← Volver al Dashboard</button>
+        <button onclick="testWithSampleQR()" class="test-btn">🧪 Probar con QR de Prueba</button>
+    </header>
+
+    <main class="container">
+        <!-- Sección del escáner QR -->
+        <section class="scanner-section">
+            <h2>Escanear Código QR del Dispositivo</h2>
+            <p>Use la cámara para escanear el QR o suba una imagen del código QR</p>
+            
+            <!-- Pestañas para elegir método -->
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="showTab('camera-tab')">Usar Cámara</button>
+                <button class="tab-btn" onclick="showTab('upload-tab')">Subir Imagen</button>
+            </div>
+            
+            <!-- Pestaña de cámara -->
+            <div id="camera-tab" class="tab-content active">
+                <div id="qr-reader"></div>
+            </div>
+            
+            <!-- Pestaña de subir imagen -->
+            <div id="upload-tab" class="tab-content">
+                <div class="upload-section">
+                    <input type="file" id="qr-image" accept="image/*" style="display: none;">
+                    <button onclick="document.getElementById('qr-image').click()" class="upload-btn">
+                        📸 Seleccionar Imagen del QR
+                    </button>
+                    <p class="upload-hint">Formatos aceptados: JPG, PNG, GIF</p>
+                    <div id="image-preview" class="image-preview"></div>
+                </div>
+            </div>
+            
+            <!-- Resultados del escaneo -->
+            <div id="qr-result" class="scan-result">
+                Esperando escaneo de QR...
+            </div>
+        </section>
+
+        <!-- Información del dispositivo cuando se escanea -->
+        <section id="device-info" class="device-info" style="display: none;">
+            <h2>✅ Dispositivo Verificado</h2>
+            <div id="device-details" class="device-details"></div>
+            
+            <h3>Registrar Salida</h3>
+            <form id="exit-form">
+                <div class="form-group">
+                    <label for="authorized-by">Persona que autoriza la salida *</label>
+                    <input type="text" id="authorized-by" placeholder="Nombre completo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="exit-reason">Motivo de la salida *</label>
+                    <select id="exit-reason" required>
+                        <option value="">Seleccione un motivo</option>
+                        <option value="mantenimiento">Mantenimiento</option>
+                        <option value="prestamo">Préstamo interno</option>
+                        <option value="reparacion">Reparación externa</option>
+                        <option value="traslado">Traslado a otra área</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="observations">Observaciones</label>
+                    <textarea id="observations" rows="3" placeholder="Observaciones adicionales..."></textarea>
+                </div>
+
+                <!-- Campo para foto de evidencia -->
+                <div class="form-group">
+                    <label for="exit-photo">Foto de evidencia (opcional)</label>
+                    <input type="file" id="exit-photo" accept="image/*" capture="environment">
+                    <small>Puede tomar foto del dispositivo saliendo</small>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Confirmar Salida</button>
+                    <button type="button" onclick="cancelExit()" class="cancel-btn">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Mensajes de estado -->
+        <div id="message" class="message" style="display: none;"></div>
+    </main>
+
+    <script src="js/frequent-exit.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Equipos - Hospital San Rafael</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <div class="form-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon small">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <span>Hospital de Recursos</span>
+                </div>
+                <button onclick="goBack()" class="back-btn">Volver</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="form-card">
+                <h2>Historial de equipos</h2>
+                
+                <div class="search-section">
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Buscar...">
+                        <button type="button" id="searchBtn" title="Buscar">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="filter-btn">Filtrar</button>
+                        <button type="button" class="export-btn">Exp. XLS</button>
+                    </div>
+                </div>
+
+                <div class="devices-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Marca</th>
+                                <th>Modelo</th>
+                                <th>Usuario</th>
+                                <th>Documento</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <!-- Sample data - will be populated by JavaScript -->
+                            <tr>
+                                <td>Laptop</td>
+                                <td>Acer</td>
+                                <td>Aspire</td>
+                                <td>Ultraso</td>
+                                <td>Hacer0</td>
+                                <td><span class="status-badge status-checked-in">Entrada Registrada corriente anual</span></td>
+                            </tr>
+                            <tr>
+                                <td>Equipo de Ultraso...</td>
+                                <td>Ultraso...</td>
+                                <td>Hacer0</td>
+                                <td></td>
+                                <td></td>
+                                <td><span class="status-badge status-checked-out">Equipos de ejecución corriente anual</span></td>
+                            </tr>
+                            <tr>
+                                <td>Laptop</td>
+                                <td>Lenovo</td>
+                                <td>ThinkPad</td>
+                                <td>T460</td>
+                                <td></td>
+                                <td><span class="status-badge status-maintenance">Equipos Dokumento corriente anual</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+   <script src="./js/equipment-history.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Biomédico - Hospital San Rafael</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <div class="form-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon small">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <span>Hospital San Rafael</span>
+                </div>
+                <button onclick="goBack()" class="back-btn">Volver</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="form-card">
+                <h2>Registrar entrada biomédico</h2>
+                
+                <form id="medicalEntryForm" class="device-form">
+                    <div class="form-group">
+                        <label for="serial">Identificador único (Serial)</label>
+                        <input type="text" id="serial" name="serial" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="brand">Marca</label>
+                        <input type="text" id="brand" name="brand" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="model">Modelo</label>
+                        <input type="text" id="model" name="model" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="provider">Proveedor</label>
+                        <input type="text" id="provider" name="provider" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ownerName">Nombre</label>
+                        <input type="text" id="ownerName" name="ownerName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photo">Foto</label>
+                        <div class="photo-upload">
+                            <input type="file" id="photo" name="photo" accept="image/*" required>
+                            <div class="photo-preview" id="photoPreview">
+                                <div class="person-avatar">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Registrar entrada</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="./js/medical-entry.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Entrada Laptop - Hospital San Rafael</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <div class="form-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon small">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <span>Hospital San Rafael</span>
+                </div>
+                <button onclick="goBack()" class="back-btn">Volver</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="form-card">
+                <h2>Registrar entrada laptop</h2>
+                
+                <form id="laptopEntryForm" class="device-form">
+                    <div class="form-group">
+                        <label for="brand">Marca</label>
+                        <input type="text" id="brand" name="brand" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="model">Modelo</label>
+                        <input type="text" id="model" name="model" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="color">Color</label>
+                        <input type="text" id="color" name="color">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ownerName">Nombre</label>
+                        <input type="text" id="ownerName" name="ownerName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ownerId">Documento de identidad</label>
+                        <input type="text" id="ownerId" name="ownerId" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photo">Foto</label>
+                        <div class="photo-upload">
+                            <input type="file" id="photo" name="photo" accept="image/*" required>
+                            <div class="photo-preview" id="photoPreview">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 2v6H7V2h2zm0 8v12H7V10h2zm4-8v6h-2V2h2zm0 8v12h-2V10h2zm4-8v6h-2V2h2zm0 8v12h-2V10h2z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Registrar entrada</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="./js/laptop-entry.js"></script>
+</body>
+</html>
